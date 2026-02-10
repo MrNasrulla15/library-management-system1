@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My Books - Library Management System{% endblock %}
+
+{% block content %}
+<div class="view-container">
+    <h2>📚 My Borrowed Books</h2>
+    <p class="subtitle">Student: {{ session.student_name }} ({{ session.student_id }})</p>
+    
+    {% if my_books %}
+    <div class="books-table-container">
+        <table class="books-table">
+            <thead>
+                <tr>
+                    <th>Book ID</th>
+                    <th>Title</th>
+                    <th>Issue Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in my_books %}
+                <tr>
+                    <td>{{ book.Book_ID }}</td>
+                    <td>{{ book.Title }}</td>
+                    <td>{{ book.Issue_Date }}</td>
+                    <td>{{ book.Return_Date if book.Return_Date else '-' }}</td>
+                    <td>
+                        {% if book.Return_Date %}
+                            <span class="badge badge-success">Returned</span>
+                        {% else %}
+                            <span class="badge badge-warning">Currently Borrowed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="summary-card card">
+        <h3>Summary</h3>
+        <p><strong>Total Books Borrowed:</strong> {{ my_books|length }}</p>
+        <p><strong>Currently Borrowed:</strong> {{ my_books|selectattr('Return_Date', 'equalto', '')|list|length }}</p>
+        <p><strong>Returned:</strong> {{ my_books|rejectattr('Return_Date', 'equalto', '')|list|length }}</p>
+    </div>
+    {% else %}
+    <div class="alert alert-info">You haven't borrowed any books yet.</div>
+    {% endif %}
+    
+    <div class="back-link">
+        <a href="{{ url_for('student_home') }}">← Back to Student Portal</a>
+    </div>
+</div>
+{% endblock %}

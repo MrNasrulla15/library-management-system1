@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Return Book - Library Management System{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <h2>📥 Return Book</h2>
+        <p class="subtitle">Enter book and student details to process return</p>
+        
+        <form method="POST" class="form">
+            <div class="form-group">
+                <label for="book_id">Book ID:</label>
+                <input type="text" name="book_id" id="book_id" class="form-control" placeholder="e.g., B001" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="student_id">Student ID:</label>
+                <input type="text" name="student_id" id="student_id" class="form-control" placeholder="e.g., STU001" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Return Book</button>
+                <a href="{{ url_for('librarian_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+    
+    <div class="currently-issued-section">
+        <h3>Currently Issued Books</h3>
+        {% if issued_books %}
+        <div class="books-table-container">
+            <table class="books-table">
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Title</th>
+                        <th>Student Name</th>
+                        <th>Student ID</th>
+                        <th>Issue Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in issued_books %}
+                    <tr>
+                        <td>{{ book.Book_ID }}</td>
+                        <td>{{ book.Title }}</td>
+                        <td>{{ book.Student_Name }}</td>
+                        <td>{{ book.Student_ID }}</td>
+                        <td>{{ book.Issue_Date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="no-data">No books currently issued.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

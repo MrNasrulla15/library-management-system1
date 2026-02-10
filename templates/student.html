@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Student Portal - Library Management System{% endblock %}
+
+{% block content %}
+<div class="student-container">
+    <div class="welcome-banner">
+        <h2>Welcome, {{ session.student_name }}! 👋</h2>
+        <p class="subtitle">Student ID: {{ session.student_id }}</p>
+    </div>
+    
+    <div class="student-actions">
+        <div class="card action-card">
+            <h3>🔍 Search Books</h3>
+            <p>Search for books in our library</p>
+            <form method="POST" action="{{ url_for('search') }}" class="search-form-inline">
+                <div class="form-group">
+                    <label for="search_type">Search By:</label>
+                    <select name="type" id="search_type" class="form-control">
+                        <option value="title">Title</option>
+                        <option value="author">Author</option>
+                        <option value="book_id">Book ID</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="query">Search Query:</label>
+                    <input type="text" name="query" id="query" class="form-control" placeholder="Enter search term..." required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+        
+        <div class="card action-card">
+            <h3>📚 My Books</h3>
+            <p>View books you've borrowed</p>
+            <a href="{{ url_for('my_books') }}" class="btn btn-primary">View My Books</a>
+        </div>
+    </div>
+    
+    <div class="back-link">
+        <a href="{{ url_for('student_logout') }}">Logout</a>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Book - Library Management System{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <h2>📤 Issue Book</h2>
+        <p class="subtitle">Enter student and book details</p>
+        
+        <form method="POST" class="form">
+            <div class="form-group">
+                <label for="book_id">Book ID:</label>
+                <select name="book_id" id="book_id" class="form-control" required>
+                    <option value="">Select a book...</option>
+                    {% for book in books %}
+                    <option value="{{ book.Book_ID }}">{{ book.Book_ID }} - {{ book.Title }} ({{ book.Available_Copies }} available)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="student_name">Student Name:</label>
+                <input type="text" name="student_name" id="student_name" class="form-control" placeholder="e.g., John Doe" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="student_id">Student ID:</label>
+                <input type="text" name="student_id" id="student_id" class="form-control" placeholder="e.g., STU001" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Issue Book</button>
+                <a href="{{ url_for('librarian_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+    
+    <div class="available-books-section">
+        <h3>Available Books</h3>
+        <div class="books-table-container">
+            <table class="books-table">
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book.Book_ID }}</td>
+                        <td>{{ book.Title }}</td>
+                        <td>{{ book.Author }}</td>
+                        <td>{{ book.Available_Copies }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

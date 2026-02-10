@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Librarian Dashboard - Library Management System{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Librarian Dashboard</h2>
+    <p class="subtitle">Manage your library efficiently</p>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ stats.total_books }}</h3>
+            <p>Total Books</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.total_copies }}</h3>
+            <p>Total Copies</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.available_copies }}</h3>
+            <p>Available Copies</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.issued_books }}</h3>
+            <p>Currently Issued</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.total_students }}</h3>
+            <p>Registered Students</p>
+        </div>
+    </div>
+    
+    <div class="actions-grid">
+        <div class="card action-card">
+            <h3>📖 Add New Book</h3>
+            <p>Add new books to the library collection</p>
+            <a href="{{ url_for('add_book') }}" class="btn btn-primary">Add Book</a>
+        </div>
+        
+        <div class="card action-card">
+            <h3>📤 Issue Book</h3>
+            <p>Issue a book to a student</p>
+            <a href="{{ url_for('issue_book') }}" class="btn btn-primary">Issue Book</a>
+        </div>
+        
+        <div class="card action-card">
+            <h3>📥 Return Book</h3>
+            <p>Process book returns from students</p>
+            <a href="{{ url_for('return_book') }}" class="btn btn-primary">Return Book</a>
+        </div>
+        
+        <div class="card action-card">
+            <h3>📋 View Issued Books</h3>
+            <p>See all issued books and history</p>
+            <a href="{{ url_for('view_issued') }}" class="btn btn-primary">View Issued</a>
+        </div>
+        
+        <div class="card action-card">
+            <h3>👥 View Students</h3>
+            <p>See all registered students</p>
+            <a href="{{ url_for('view_students') }}" class="btn btn-primary">View Students</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

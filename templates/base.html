@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Library Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📚 Library System</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                {% if session.get('librarian') %}
+                    <a href="{{ url_for('librarian_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('librarian_logout') }}">Logout</a>
+                {% elif session.get('student_id') %}
+                    <a href="{{ url_for('student_home') }}">My Portal</a>
+                    <a href="{{ url_for('my_books') }}">My Books</a>
+                    <span class="user-info">{{ session.student_name }}</span>
+                    <a href="{{ url_for('student_logout') }}">Logout</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Library Management System</p>
+    </footer>
+</body>
+</html>
